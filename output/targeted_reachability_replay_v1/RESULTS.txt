@@ -1,0 +1,54 @@
+Fresh evaluation of the saved PCA-DDReach repair
+December 9, 2026
+
+The two 95% coverage / 95% calibration-confidence repairs from
+output/targeted_reachability_v1 were applied directly. Their stored scales,
+thresholds and surrogate bounds were hashed before the new trajectories
+were generated. This experiment performs no fitting or recalibration.
+
+The narrow set was calibrated on independent noise, persistent force,
+persistent torque, and persistent force plus torque. The broad set also
+included a case with persistence in all twelve derivative channels.
+The calibration persistence was 0.80 in affected channels.
+
+Each row below uses 2,000 newly seeded paths from the reconstructed hover
+simulator. One-step disturbance variances, the initial-state distribution,
+controller, solver and 0.05-second sampling schedule match the prior
+experiment. Force and torque rho values refer to lag-one derivative
+disturbance correlations. Three previously uncalibrated rows keep force
+rho at 0.80 and increase torque rho to 0.85, 0.90 and 0.95.
+
+Scenario                        Narrow set      Broad set
+Independent disturbances        1995/2000       2000/2000
+Torque 0.80                     1946/2000       1990/2000
+Force 0.80 + torque 0.80         1937/2000       1991/2000
+Force 0.80 + torque 0.85         1904/2000       1981/2000
+Force 0.80 + torque 0.90         1802/2000       1914/2000
+Force 0.80 + torque 0.95         1597/2000       1757/2000
+All derivatives 0.80             747/2000       1936/2000
+
+The original nominal flowpipe has at least 341 misses on torque 0.80 and
+363 misses on force 0.80 plus torque 0.80. These are certified exclusions
+via violated outer directional bounds. They imply original coverages of at
+most 82.95% and 81.85%, respectively. Original trajectories that satisfy
+the directional checks may still be outside the original joint set.
+
+For the repaired sets, satisfaction of all directional inequalities across
+all recorded samples is their full membership test. The narrow repair's
+96.85% result on force plus torque at rho 0.80 replicates the prior holdout
+result. In this fresh sweep the narrow repair falls clearly below 95% at
+torque rho 0.90. Its 95.20% result at 0.85 and the broader repair's 95.70%
+result at 0.90 have individual two-sided 95% intervals that include 95%.
+Both repairs fall clearly below 95% at 0.95. These out-of-calibration sweep
+points diagnose performance under stronger persistence. The calibration
+guarantees apply to the originally modeled distributions.
+
+The evaluator agrees pointwise with direct inequality checks. It verifies
+the frozen input digests, nonoverlapping initial states across the old and
+new cohorts, and disturbance standard deviations and lag-one correlations
+against the protocol. Exact two-sided binomial intervals are recorded in
+coverage.csv and results.json.
+
+To replay from the repository root
+
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=python OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python output/targeted_reachability_replay_v1/evaluate.py

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source": "https://arxiv.org/html/2505.14935v1#S3.SS2",
+  "equations": [10, 11, 12, 13, 17],
+  "residual_sign": "simulated state minus frozen surrogate prediction",
+  "segment_count": 100,
+  "coordinates_per_segment": 12,
+  "pca_units": "original physical state coordinates; no variance standardization",
+  "centering": "training residual mean independently at each segment",
+  "covariance_denominator": "number of training trajectories N",
+  "basis": "all eigenvectors sorted by descending eigenvalue; no truncation",
+  "sign_convention": "largest-magnitude entry of each eigenvector positive",
+  "omega": "maximum absolute centered principal coordinate over training trajectories",
+  "zero_scale_rule": "zero projected error gives zero normalized error; any nonzero error gives infinity",
+  "calibration_accessed": false,
+  "plot_sample_count": 2048,
+  "plot_sample_seed": 20261102
+}

@@ -1,0 +1,10 @@
+{
+  "case": "torque",
+  "test_index_zero_based": 48,
+  "time_s": 3.9000000000000004,
+  "direction": "r",
+  "observed": 0.04032267291011096,
+  "nominal_upper": 0.025602244629598637,
+  "repaired_upper": 0.04098672560188816,
+  "inside_entire_repaired_flowpipe": true
+}

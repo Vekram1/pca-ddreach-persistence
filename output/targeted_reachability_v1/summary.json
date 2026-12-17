@@ -1,0 +1,24 @@
+[
+  {
+    "family": "force_and_torque",
+    "min_confirmed": 1937,
+    "per_regime_evaluation_size": 2000,
+    "simultaneous_holdout_lower_95": 0.9585839970480645,
+    "calibration_risk_bound": 0.04612958998608167,
+    "mean_12_coordinate_width_reduction": 0.3516791585294665,
+    "mean_26_direction_width_reduction": 0.3165101484560141,
+    "mean_12_coordinate_width_change_vs_nominal": 0.03798481689093669,
+    "all_26_critical_symmetric_limits_smaller": true
+  },
+  {
+    "family": "including_stress",
+    "min_confirmed": 1930,
+    "per_regime_evaluation_size": 2000,
+    "simultaneous_holdout_lower_95": 0.9542256779855514,
+    "calibration_risk_bound": 0.03887730364382979,
+    "mean_12_coordinate_width_reduction": 0.2991698261130157,
+    "mean_26_direction_width_reduction": 0.265652000192223,
+    "mean_12_coordinate_width_change_vs_nominal": 0.39190941094196585,
+    "all_26_critical_symmetric_limits_smaller": true
+  }
+]

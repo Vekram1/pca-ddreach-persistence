@@ -1,0 +1,125 @@
+\subsection{Geometry comparison: narrower bounds versus smaller volume}
+
+Table~\ref{tab:primary} compares the five error geometries using the same
+trained predictors and a 99.99\% whole-trajectory coverage target. These results
+use the first calibration pool, selected in advance as the primary comparison.
+The reconstructed PCA box (PCB) is the reference: its width score and
+error-volume ratio are both one. Smaller values indicate narrower bounds on
+individual states, on average, or smaller error-region volume, respectively.
+
+The PCA ellipsoid with training-maximum scales (PME) has a width score of
+0.8354, a 16.46\% reduction relative to PCB. However, the state-axis box (SAB)
+has the lowest width score, 0.7427, a 25.73\% reduction relative to PCB.
+Thus, the ellipsoid improves on the reconstructed PCA-box baseline, while the
+box without PCA gives still narrower individual-state bounds on average.
+
+The volume comparison gives a different result. PME's error region has about
+1/97 of the PCB volume, whereas SAB's has about 125 times that volume.
+SAB therefore permits a much larger joint error region despite its narrower
+individual-state bounds. These volumes describe prediction errors, not the
+final inflated reachsets. The covariance-scaled PCA ellipsoid (PCE) has a
+similar width score to PME and a somewhat smaller error volume.
+
+Average width also hides differences between states. Relative to PCB, PME
+increases the integrated widths for vertical body velocity $w$ and yaw by
+5.04\% and 10.01\%, respectively. Its average improvement is therefore not an
+improvement in every state.
+
+\begin{table}[t]
+\caption{Primary geometry comparison at a 99.99\% coverage target. Width and
+error volume are relative to PCB. Misses count test trajectories whose
+prediction errors leave the calibrated error regions at one or more times.}
+\label{tab:primary}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Width score $J$ & Error-volume ratio & Misses\\
+\midrule
+SAB & 0.7427 & 124.986 & 0\\
+SAE & 0.9553 & 3.22044 & 2\\
+PCB & 1.0000 & 1.00000 & 1\\
+PME & 0.8354 & 0.010291 & 3\\
+PCE & 0.8318 & 0.008728 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For context, an earlier reconstruction used 42,000 training, 20,000
+calibration, and 30,000 evaluation trajectories and compared the reconstructed
+2025 method with a saved network trained by the 2024 authors. The median
+coordinate-width ratio was 0.5506 and the median error-volume ratio was
+0.000426, with the 2024 method as the reference. This separate comparison
+uses different predictors, training histories, and reachability computations.
+It does not isolate PCA's contribution or reproduce the authors' exact results.
+
+\subsection{Variation across calibration datasets and test coverage}
+
+Figure~\ref{fig:calibration} repeats the geometry comparison using five
+independent calibration datasets of 20,000 trajectories each. Every point is
+normalized against PCB calibrated on that same dataset. PCB therefore always
+appears at one; this does not imply that its absolute widths are unchanged.
+
+PME's width score ranges from 0.7430 to 0.8360, with median 0.8290. Its average
+width improvement over PCB persists across all five calibration datasets,
+ranging from 16.4\% to 25.7\%. The horizontal lines show observed ranges,
+not confidence intervals. All runs reuse the same 30,000 test trajectories,
+so they are not five independent test experiments.
+
+In the primary test, PME's error regions contain the complete prediction-error
+sequences of 29,997 out of 30,000 trajectories. The observed inclusion rate
+is 99.99\%, with an individual 95\% binomial interval of
+[99.97078\%, 99.99794\%]. Because the lower endpoint is below 99.99\%, the
+test alone does not establish that population coverage meets the target with
+95\% confidence. These intervals are not simultaneous across all methods.
+
+An error-region miss does not necessarily mean that the actual trajectory
+leaves the final inflated reachset. All test trajectories pass the individual
+coordinate-bound checks for every primary method. However, those checks alone
+do not prove membership in the full joint set. Joint membership remains
+unresolved for the new error-region exceptions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{calibration_stability.png}
+\caption{Average relative width scores across five calibration datasets.
+Smaller is better. Each dot represents a separate calibration dataset; lines
+show the observed ranges. PCB is one by definition because each run uses
+its own recalibrated PCB bounds as the reference.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Which geometry gives more useful safety bounds?}
+
+The narrowest individual-state bounds do not necessarily give the tightest
+bounds on combinations of states. Figure~\ref{fig:coupled} therefore changes
+the reference: it compares PME with SAB, the method with the lowest average
+coordinate-width score.
+
+PME gives smaller required safety limits than SAB for 12 of the 14 tested
+combinations of state variables. Reductions are 8.93\% for normalized $x+y$,
+11.61\% for normalized $u+v$, and 14.44\% for normalized roll plus pitch.
+PME gives larger, less useful limits for $y+z$ and $y-z$. Across all 26
+individual and combined quantities, it improves on SAB in 14 cases. Relative
+to PCB, it improves in 23 cases.
+
+A smaller required limit can make a stricter safety constraint verifiable.
+For example, the computed bound on
+$|\mathrm{roll}+\mathrm{pitch}|/\sqrt{2}$ is 0.01799 for SAB and 0.01539
+for PME. A limit between these values could be certified by PME but not
+by SAB. This illustrates the consequence of the bound difference; it is not
+an independently specified mission requirement.
+
+The state-axis box is therefore preferable for average individual-state
+width on this benchmark, while the PCA ellipsoid gives stronger bounds for
+most tested combinations. These comparisons apply under the calibrated error
+event at recorded times and do not establish safety between samples.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{coupled_constraints.png}
+\caption{PCA ellipsoid (PME) versus state-axis box (SAB) for the 14 tested
+combinations of state variables. Positive bars mean PME gives a smaller
+required safety limit; negative bars favor SAB. Every sum or difference is
+divided by $\sqrt{2}$. Both methods use the same network prediction bounds.}
+\label{fig:coupled}
+\end{figure}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "selected_assumption_not_verified_author_setting",
+  "decision_date": "2026-11-02",
+  "dataset_directory": "data/generated/hover_exp1_v1",
+  "network_architecture": [12, 24, 12],
+  "hidden_activation": "relu",
+  "output_activation": "linear",
+  "segment_count": 100,
+  "segment_length_steps": 1,
+  "loss": {
+    "name": "hashemi_2024_quantile_plus_width",
+    "source": "https://arxiv.org/html/2407.11609v1#S3",
+    "equations": ["3.2", "3.3", "3.4", "3.6"],
+    "application": "separately_per_segment",
+    "residual": "max_over_12_coordinates(alpha * abs(target - prediction))",
+    "pinball_reduction": "sum_over_batch",
+    "width_penalty_count": "once_per_batch",
+    "alpha": "positive_trainable_vector_per_segment",
+    "q": "nonnegative_trainable_scalar_per_segment",
+    "initial_training_quantile": 0.9999,
+    "initial_pinball_penalty": 1000000,
+    "numerical_defaults_source": "DDReach 2024 train_quad.py; provisional until training validation",
+    "paper_vs_code_choice": "follow_paper_trainable_q_instead_of_older_script_fixed_q"
+  },
+  "calibration": {
+    "access_during_training_or_model_selection": false,
+    "score_scope": "maximum_over_entire_trajectory_after_PCA_transform",
+    "pca_scales": "training_residual_PCA_scales_separate_from_loss_alpha"
+  }
+}

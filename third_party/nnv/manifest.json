@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/verivital/nnv",
+  "revision": "289a58ec3384784e96c6cf29898764681445021f",
+  "tag": "cav2023",
+  "files": [
+    {
+      "file": "LICENSE",
+      "upstream_path": "code/LICENSE",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/LICENSE",
+      "sha256": "96c86541209e619e1732be659f9da3ef768a9720119f58a0b6fa9aa751f9d278"
+    },
+    {
+      "file": "Star.m",
+      "upstream_path": "code/nnv/engine/set/Star.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/set/Star.m",
+      "sha256": "6b60683fb3422c553ed9087dc92d08f4aee9ea2ea0a84639e862d76b1a216452"
+    },
+    {
+      "file": "Box.m",
+      "upstream_path": "code/nnv/engine/set/Box.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/set/Box.m",
+      "sha256": "0059a5ef173ee8a5d677134e4616bfae68216d8cf54649bf7624a333f9a46104"
+    },
+    {
+      "file": "Zono.m",
+      "upstream_path": "code/nnv/engine/set/Zono.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/set/Zono.m",
+      "sha256": "752b30163fd07a10b9dae01648a7a03d63a43a8500e45e24dcfb32434bf163e9"
+    },
+    {
+      "file": "PosLin.m",
+      "upstream_path": "code/nnv/engine/nn/funcs/PosLin.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/nn/funcs/PosLin.m",
+      "sha256": "81cf6c29ed011d5751625206960aafc92f3e84d14fff55a2fa081d6b9ba0a161"
+    },
+    {
+      "file": "LayerS.m",
+      "upstream_path": "code/nnv/engine/nn/layers/LayerS.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/nn/layers/LayerS.m",
+      "sha256": "456a2ef274cc1ba7603166cdec62d773b96d9336a23f91d7f659bac8bb785607"
+    },
+    {
+      "file": "lpsolver.m",
+      "upstream_path": "code/nnv/engine/utils/lpsolver.m",
+      "url": "https://raw.githubusercontent.com/verivital/nnv/289a58ec3384784e96c6cf29898764681445021f/code/nnv/engine/utils/lpsolver.m",
+      "sha256": "894c6b23b2e025282cdaa65b4b729f55e379b2b489f6aa86a7e8c51b75ff5f21"
+    }
+  ]
+}

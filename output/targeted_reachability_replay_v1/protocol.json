@@ -1,0 +1,127 @@
+{
+  "count": 2000,
+  "source_files": [
+    "output/targeted_reachability_v1/frozen_confident.json",
+    "output/targeted_reachability_v1/frozen_directional_scales.npz",
+    "output/research_completion_v1/directional_bounds/bounds.npz",
+    "output/pca/hover_family_v2/geometry.npz"
+  ],
+  "cases": [
+    {
+      "name": "nominal",
+      "seed": 176912201,
+      "rho": [
+        0
+      ],
+      "axes": []
+    },
+    {
+      "name": "torque_080",
+      "seed": 176912202,
+      "rho": [
+        0.8
+      ],
+      "axes": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "force_torque_080",
+      "seed": 176912203,
+      "rho": [
+        0.8
+      ],
+      "axes": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "force_080_torque_085",
+      "seed": 176912204,
+      "rho": [
+        0.8,
+        0.8,
+        0.8,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "axes": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "force_080_torque_090",
+      "seed": 176912205,
+      "rho": [
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "axes": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "force_080_torque_095",
+      "seed": 176912206,
+      "rho": [
+        0.8,
+        0.8,
+        0.8,
+        0.95,
+        0.95,
+        0.95
+      ],
+      "axes": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "all_derivatives_080",
+      "seed": 176912207,
+      "rho": [
+        0.8
+      ],
+      "axes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "protocol_sha256": "fbb765b0457b544b08683ee4d059dc8c1331805818a2d895e152520156a44505",
+  "frozen_scales_sha256": "2303932ee662cafeafd313f8a81f2392124ebd882bb7b64f03d2fee5e7614eca",
+  "methods": {
+    "nominal_only": {
+      "radius": 0.932777338026614
+    },
+    "force_and_torque_uniform": {
+      "radius": 1.693997021152561,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque"
+      ],
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 0.9490123201395675,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.344311006396999,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.6514124462688782,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.693997021152561,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    },
+    "force_and_torque_targeted": {
+      "radius": 1.6595329809664072,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque"
+      ],
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.2832990296992892,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.5393093332103482,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.536605392043685,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.6595329809664072,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      },
+      "selection": {
+        "quantile": 0.95,
+        "fit_weight": 0.5,
+        "tuning_width_ratio": 0.8810148793893261
+      },
+      "tuning_candidates": [
+        {
+          "quantile": null,
+          "fit_weight": 0.0,
+          "tuning_width_ratio": 1.0
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.92531521292304
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.8869308566787254
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.8906504818916158
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 0.9473282041551668
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.92762766783151
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.8831426447631818
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.8885586885522172
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 0.9247887344546025
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9268748017589146
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.8810148793893261
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.8908082432922172
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 0.9312112675447318
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9303211058399358
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.8861832487127183
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.8979837667625071
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 0.9282911354185345
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9323505913047611
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.8853575011923903
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.8918614382998887
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 0.9195376660347224
+        }
+      ]
+    },
+    "including_stress_uniform": {
+      "radius": 2.233612332052906,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque",
+        "all_derivatives"
+      ],
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 0.9490123201395675,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.344311006396999,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.6514124462688782,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.693997021152561,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "all_derivatives": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 2.233612332052906,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    },
+    "including_stress_targeted": {
+      "radius": 1.8559358419059349,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque",
+        "all_derivatives"
+      ],
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.1516468434813154,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.1921431935453008,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.3182505902298627,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.3621607824813777,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "all_derivatives": {
+          "sample_count": 1200,
+          "rank": 1142,
+          "threshold": 1.8559358419059349,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      },
+      "selection": {
+        "quantile": 0.98,
+        "fit_weight": 0.5,
+        "tuning_width_ratio": 0.9717964885907989
+      },
+      "tuning_candidates": [
+        {
+          "quantile": null,
+          "fit_weight": 0.0,
+          "tuning_width_ratio": 1.0
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9800170551576964
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.9858249925664772
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.9921789856402167
+        },
+        {
+          "quantile": 0.8,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 1.0251131758355496
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9784869035634397
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.9760167081473452
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.9772207465735657
+        },
+        {
+          "quantile": 0.9,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 1.028767409858642
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9831030384428816
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.9811539950816087
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.9832950950417718
+        },
+        {
+          "quantile": 0.95,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 1.0175919052550315
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9834262503695911
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.9717964885907989
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.9827215653531711
+        },
+        {
+          "quantile": 0.98,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 1.014641460403463
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.25,
+          "tuning_width_ratio": 0.9921456190583666
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.5,
+          "tuning_width_ratio": 0.9817404736966145
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 0.75,
+          "tuning_width_ratio": 0.9892451666543653
+        },
+        {
+          "quantile": 0.995,
+          "fit_weight": 1.0,
+          "tuning_width_ratio": 1.0210741055104229
+        }
+      ]
+    }
+  }
+}

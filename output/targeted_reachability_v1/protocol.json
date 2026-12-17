@@ -1,0 +1,23 @@
+{
+  "target": 0.95,
+  "fit_count_per_regime": 600,
+  "tune_count_per_regime": 400,
+  "calibration_count_per_regime": 1200,
+  "test_count_per_regime": 2000,
+  "fitting_quantiles": [0.8, 0.9, 0.95, 0.98, 0.995],
+  "fit_weights": [0.25, 0.5, 0.75, 1.0],
+  "selection_metric": "Mean of the 12 ratios of integrated coordinate widths to the uniformly inflated original box on tuning data",
+  "tuned_geometry": "Keep the original PCA orientations and residual centers and fit time- and direction-specific scales",
+  "cases": {
+    "nominal": {"seed": 176825311, "affected_axes_1_based": [], "persistence": 0.0},
+    "force": {"seed": 176825312, "affected_axes_1_based": [4, 5, 6], "persistence": 0.8},
+    "torque": {"seed": 176825313, "affected_axes_1_based": [10, 11, 12], "persistence": 0.8},
+    "force_torque": {"seed": 176825314, "affected_axes_1_based": [4, 5, 6, 10, 11, 12], "persistence": 0.8},
+    "all_derivatives": {"seed": 176825315, "affected_axes_1_based": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "persistence": 0.8}
+  },
+  "probe": {"name": "intermediate", "seed": 176825316, "force_persistence": 0.65, "torque_persistence": 0.35},
+  "families": {
+    "force_and_torque": ["nominal", "force", "torque", "force_torque"],
+    "including_stress": ["nominal", "force", "torque", "force_torque", "all_derivatives"]
+  }
+}

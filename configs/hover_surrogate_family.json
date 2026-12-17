@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "segment_count": 100,
+  "selection_rule": "earliest minimum validation normalized RMSE over epochs 0 through 200",
+  "refit_rule": "fresh initialization and all 42000 training samples for selected epoch count",
+  "selection_score": "sqrt(mean_over_validation_samples_and_coordinates((error / fixed selection-fit output SD)^2))",
+  "tail_score": "empirical 0.9999 quantile of coordinate-max absolute error divided by fixed selection-fit output SD, recorded as a diagnostic",
+  "selection_revision_reason": "extreme-quantile-only selection chose epoch zero for 7/100 models and missed learned conditional dynamics; revised using training/validation data only",
+  "seed_rule": "same seed reset independently for every segment and every stage, matching development experiments",
+  "normalization": "recomputed from the fitting data of each stage; folded into exported physical weights",
+  "settings": {
+    "epochs": 200,
+    "validation_count": 4200,
+    "seed": 20261102,
+    "batch_size": 600,
+    "learning_rate": 0.001,
+    "initial_q": 0.001,
+    "delta": 0.9999,
+    "penalty": 1000000
+  },
+  "calibration_accessed": false,
+  "reproduction_assumption": "2024 quantile-plus-width loss applied independently to each segment; exact PCA-DDReach training loss unavailable"
+}

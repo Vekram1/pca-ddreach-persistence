@@ -1,0 +1,80 @@
+\subsection{Error-region orientation, shape, and axis lengths}
+
+We compare error regions using two choices: their orientation and their shape.
+For orientation, we either keep the original state directions or use directions
+fitted by PCA. For shape, we use either a box or an ellipsoid. Crossing these
+choices gives four methods, shown in Fig.~\ref{fig:geometry}:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Orientation & Box & Ellipsoid\\
+\midrule
+Original state directions & SAB & SAE\\
+PCA directions & PCB & PME\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+PCB is the reconstructed PCA-DDReach baseline. PME is our primary extension.
+SAB and SAE test whether PCA orientation helps within each shape family.
+All methods use the same predictors and fitted error centers $\mu_q$.
+For the hovering experiment, each time step has its own error region.
+
+For the original directions, the basis is $V_q=I$. For PCA directions, $V_q$
+contains all 12 eigenvectors of the training-error covariance matrix. No
+direction is discarded.
+
+The first four methods set relative axis lengths using the largest training
+error along each chosen direction. We first subtract the mean error and express
+the remaining error in the chosen coordinates. Let $r_{iqj}$ denote component
+$j$ of this error, for trajectory $i$ at future time $q$. The scale for axis
+$j$ is
+\begin{equation}
+ s_{qj}=\max_{i\in\mathcal T^{\mathrm{trn}}}|r_{iqj}|.
+\end{equation}
+Thus, each scale is the largest absolute centered training error observed along
+that axis. Scales are fitted separately in the original and PCA coordinates.
+The orientation comparison therefore includes the corresponding scale fit.
+
+A fifth method, the covariance-scaled PCA ellipsoid (PCE), keeps the PCA
+orientation and ellipsoid shape but changes
+the relative axis lengths. It uses the training-error standard deviation along
+each PCA direction instead of the largest observed error. Thus,
+$s_{qj}=\sqrt{\lambda_{qj}}$, where $\lambda_{qj}$ is the corresponding
+covariance eigenvalue. These values
+are positive in our fitted data. Calibration later sets the overall size of
+each method's error regions.
+
+To calibrate a method, we reduce each complete trajectory to one error score.
+The normalized error $z_{iqj}=r_{iqj}/s_{qj}$ expresses an error relative to its
+axis scale. For a box, the score is the largest normalized component error
+anywhere in the trajectory:
+\begin{equation}
+ R_i^{(\infty)}=
+ \max_{q=1,\ldots,K}\max_{j=1,\ldots,12}|z_{iqj}|.
+\end{equation}
+For an ellipsoid, we combine the components by their Euclidean length, then
+take the largest value over time:
+\begin{equation}
+ R_i^{(2)}=
+ \max_{q=1,\ldots,K}\sqrt{\sum_{j=1}^{12}z_{iqj}^{2}}.
+\end{equation}
+The box limits each component separately. The ellipsoid limits their combined
+magnitude at each time. Both scores give one number per trajectory, so the
+calibration target applies to all recorded times together. Every method gets
+its own calibration threshold at the same coverage target.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{geometry_ablation_2x2.pdf}
+\caption{Four combinations of orientation and shape, illustrated using one
+saved two-dimensional artificial-error case. Rows change orientation; columns
+change shape. Every panel shows the same 1,000 test errors. Dashed lines show
+the fitted axes, and solid boundaries show the separately calibrated regions.
+Each method uses 5,000 fitting samples and 20,000 independent calibration
+samples with a 99.99\% coverage target. These are two-dimensional illustrations,
+not projections of the quadcopter's 12-dimensional error regions. PCE, the fifth
+method, separately tests a different axis-length choice within PCA ellipsoids.}
+\label{fig:geometry}
+\end{figure*}

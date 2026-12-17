@@ -1,0 +1,10 @@
+data/generated/
+output/
+logs/
+*.asv
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+tmp/
+third_party/ddreach/hover/

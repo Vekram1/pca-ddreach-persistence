@@ -1,0 +1,143 @@
+PCA-DDReach repair for disturbance persistence
+December 9, 2026
+
+Result
+
+In the 12-state reconstructed hover benchmark, torque persistence alone
+reproduced the original 95% set's undercoverage. At least 371 of 2,000 held-out
+paths escaped the nominal set. The affected published-coordinate bounds were
+yaw and yaw rate. Combining force and torque persistence gave at least 350
+escapes. Persisting all 12 additive derivative disturbances gave at least 994
+escapes. A trajectory outside any verified directional bound is outside the
+original joint inflated flowpipe.
+
+With force persistence alone, 1,927 of 2,000 trajectories were confirmed inside
+the original joint flowpipe. The other 73 memberships remain unresolved. The
+supplemental witness audit is saved in nominal_flowpipe_witnesses.json.
+
+The recommended repair is to calibrate membership directly in a directional
+flowpipe, with separate calibration samples for every modeled regime and a
+shared radius large enough for all of them. A fitting step allocates the
+directional margins using regime-dependent residual magnitudes. At the same
+95% coverage target and simultaneous 95% calibration confidence:
+
+Scope                    Worst fresh inclusion   Width vs uniform inflation
+Force and torque         1,937/2,000 (96.85%)     35.2% narrower
+With all-channel stress  1,930/2,000 (96.50%)     29.9% narrower
+
+Width is the mean of the per-coordinate ratios of time-integrated widths for
+the 12 state coordinates. The comparator retains the original PCA box and
+uniformly inflates it after calibrating to the same scenarios and confidence
+requirement. The repair also gives narrower time-integrated widths and a
+smaller maximum absolute bound in each of the 26 tested directions than the
+corresponding uniform-inflation comparator. Compared with the old nominal
+set, the first repair has 3.8% larger average coordinate widths and the
+second has 39.2% larger widths.
+
+Counts for the recommended 95% coverage / 95% calibration-confidence variants
+
+Regime or evaluation-only probe        Force/torque     With all-channel stress
+Independent draws                     1,997/2,000      2,000/2,000
+Force persistence                     1,978/2,000      2,000/2,000
+Torque persistence                    1,966/2,000      1,997/2,000
+Force and torque persistence          1,937/2,000      1,994/2,000
+All derivative channels                 726/2,000      1,930/2,000
+Intermediate force and torque probe    1,988/2,000      2,000/2,000
+
+The first variant's calibration covers the first four rows. The second
+variant's calibration covers the first five rows. Both tested the intermediate
+probe without using it for fitting or calibration. Bonferroni-adjusted
+one-sided exact binomial lower bounds on held-out coverage across the
+calibrated regimes were 95.86% and 95.42%, respectively. Those tests used
+independent trajectories and fixed flowpipes. Their confidence intervals
+are separate from the guarantees over calibration data described below.
+
+The same-geometry repair is available if the existing union-of-segment-images
+representation is required. At the marginal 95% calibration target, targeted
+PCA-box scaling reduced average coordinate width by 11.4% in the force/torque
+family and 2.8% in the broader stress family versus uniform box calibration.
+At least 1,921/2,000 and 1,902/2,000 held-out paths had sufficient inclusion
+certificates in each family's weakest covered regime, respectively. This
+comparison uses the original PCA box geometry family with revised scales
+and no directional polyhedral approximation.
+
+One repaired trajectory
+
+Trajectory 48 (zero-based) in the torque-only evaluation had a yaw rate of
+0.04032 rad/s at 3.90 s. Its original upper bound was 0.02560 rad/s. The
+repaired upper bound was 0.04099 rad/s and the whole trajectory satisfied
+all 26 repaired directional constraints at every sampled time.
+
+Design and scope
+
+The predictor family, initial domain and recording grid are the same as in
+the previous simulation reconstruction. Additive derivative disturbances were
+initialized from the original stationary distribution. Affected channels used
+Gaussian AR(1) disturbances with lag-one correlation 0.8 and the same one-step
+variance as the original independent disturbances. Force denotes body
+acceleration channels 4 to 6 and torque denotes angular acceleration channels
+10 to 12. The all-channel stress includes all 12 derivatives. The evaluation-
+only probe uses 0.65 force persistence and 0.35 torque persistence. These are
+explicit modeling scenarios. Neither the correlation values nor a deployment
+distribution were identified for this simulated vehicle using hardware data.
+
+For every modeled regime, the simulator supplied 600 proper fit paths, 400
+tuning paths, 1,200 calibration paths and 2,000 test paths in that order from
+a distinct seed. The probe supplied 2,000 additional test paths. The 23,000
+fresh trajectories have distinct initial states and the experiment also checks
+for overlap with the previously saved geometry study. Empirical derivative
+variances and lag-one correlations were checked against the configured values.
+The predictor weights are checked against their original hashes.
+
+The fitted scales are the maximum across modeled regimes of a per-time
+principal-coordinate absolute residual quantile. Geometric interpolation
+with the nominal scales is allowed. The rule and original option were tested
+on tuning data using five quantiles and four weights. Minimum average
+coordinate width at tuned 95% coverage selected the candidate before final
+calibration. The four-regime directional geometry selected quantile 0.90 and
+weight 1. The five-regime geometry selected quantile 0.80 and weight 0.75.
+
+For the directional construction, let L and U be the surrogate extrema in a
+direction at a sampled time, m the projected error center and h a positive
+unit-radius error support. A simulated trajectory is scored by the maximum,
+across all sampled times and selected directions, of zero and its normalized
+distance beyond the interval [L+m, U+m]. The returned polyhedral flowpipe is
+the intersection of the 26 directional slabs at each of the 100 future
+times, using the common radius. Scoring is equivalent to inclusion in this
+set. The bounds are numerically padded solver bounds. Joint combinations
+outside these directions can differ from those of the original union of
+inflated segment images. The guarantee concerns the returned sampled-time
+set. It covers only the calibrated scenario distributions and their mixtures.
+Hardware transfer and continuous-time coverage remain open.
+
+For each modeled regime, calibration uses its own order statistic from the
+1,200 independent scores. The recommended confidence variant chooses the rank
+so that P(Binomial(1200, 0.95) >= rank) is at most 0.05 divided by the number
+of modeled regimes. The maximum of the calibrated thresholds defines one
+shared set. Monotonicity then bounds the chance that any covered regime has
+population coverage below 95%. The risk upper bounds were 4.61% for rank
+1,157 in the four-regime family and 3.89% for rank 1,158 in the five-regime
+family. This confidence is over fresh calibration draws with the geometry
+fixed. It does not require the identity of the deployment regime to use the
+resulting set and does require the regime to belong to the modeled family.
+
+Reproduction
+
+Use the repository root and the checked-in environment. The frozen JSON files
+record each calibrated radius and order rank. The NumPy archives contain the
+scales. The coverage.csv table distinguishes proved misses, confirmed hits,
+and unresolved memberships before any supplemental witness searches. The directional
+methods have exact sample membership in the stored polyhedral inequalities
+within numerical tolerance.
+
+    export PYTHONPATH=python OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    .venv/bin/python output/targeted_reachability_v1/replay.py evaluate
+    .venv/bin/python -m pytest -q -p no:cacheprovider python
+
+For a complete replay, copy replay.py, protocol.json and the inputs directory
+to a fresh output directory inside this repository. Run replay.py with
+prepare, prepare_directional, prepare_confident and then evaluate, in that
+order. Use the original experiment's simulate_persistent_hover.m,
+protocol.json and MATLAB R2025b to regenerate input cohorts. The original
+simulator replay and frozen predictor models are reused from the preceding
+studies. The paper and the existing simulator source were left untouched.

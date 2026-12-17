@@ -1,0 +1,637 @@
+{
+  "protocol_version": 1,
+  "date": "2026-11-24",
+  "presentation_deadline": "2026-12-01",
+  "stage": "frozen_before_fresh_data",
+  "dataset_folder": "data/generated/research_completion_v1",
+  "output_folder": "output/research_completion_v1",
+  "chunk_size": 1000,
+  "cohorts": [
+    {
+      "name": "calibration_01",
+      "role": "calibration",
+      "count": 20000,
+      "part_count": 5000,
+      "seed_bases": [
+        1101000,
+        1102000,
+        1103000,
+        1104000
+      ]
+    },
+    {
+      "name": "calibration_02",
+      "role": "calibration",
+      "count": 20000,
+      "part_count": 5000,
+      "seed_bases": [
+        1111000,
+        1112000,
+        1113000,
+        1114000
+      ]
+    },
+    {
+      "name": "calibration_03",
+      "role": "calibration",
+      "count": 20000,
+      "part_count": 5000,
+      "seed_bases": [
+        1121000,
+        1122000,
+        1123000,
+        1124000
+      ]
+    },
+    {
+      "name": "calibration_04",
+      "role": "calibration",
+      "count": 20000,
+      "part_count": 5000,
+      "seed_bases": [
+        1131000,
+        1132000,
+        1133000,
+        1134000
+      ]
+    },
+    {
+      "name": "calibration_05",
+      "role": "calibration",
+      "count": 20000,
+      "part_count": 5000,
+      "seed_bases": [
+        1141000,
+        1142000,
+        1143000,
+        1144000
+      ]
+    },
+    {
+      "name": "test",
+      "role": "evaluation",
+      "count": 30000,
+      "part_count": 7500,
+      "seed_bases": [
+        1201000,
+        1202000,
+        1203000,
+        1204000
+      ]
+    }
+  ],
+  "methods": [
+    "axis_box",
+    "axis_ellipsoid",
+    "pca_box",
+    "pca_ellipsoid",
+    "pca_cov_ellipsoid"
+  ],
+  "primary_method": "pca_ellipsoid",
+  "primary_comparator": "pca_box",
+  "primary_coverage": "0.9999",
+  "secondary_coverages": [
+    "0.95",
+    "0.99"
+  ],
+  "shift": "0",
+  "primary_pool": "calibration_01",
+  "primary_metric": "mean of 12 per-state integrated coordinate-width ratios versus separately recalibrated PCA box",
+  "center": "shared frozen training mean",
+  "scales": {
+    "axis": "max absolute centered training residual",
+    "pca": "max absolute centered principal training residual",
+    "pca_cov": "sqrt of frozen training covariance eigenvalues; reject nonpositive eigenvalues; no truncation"
+  },
+  "verification_directions": [
+    {
+      "name": "x",
+      "group": "coordinate",
+      "vector": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "y",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "z",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "u",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "v",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "w",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "roll",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "pitch",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "yaw",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "p",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "q",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "r",
+      "group": "coordinate",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "x+y",
+      "group": "position",
+      "vector": [
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "x-y",
+      "group": "position",
+      "vector": [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "x+z",
+      "group": "position",
+      "vector": [
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "x-z",
+      "group": "position",
+      "vector": [
+        0.7071067811865475,
+        0.0,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "y+z",
+      "group": "position",
+      "vector": [
+        0.0,
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "y-z",
+      "group": "position",
+      "vector": [
+        0.0,
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "u+v",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "u-v",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "u+w",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.0,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "u-w",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.0,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "v+w",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "v-w",
+      "group": "body_velocity",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "roll+pitch",
+      "group": "attitude",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "roll-pitch",
+      "group": "attitude",
+      "vector": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "verification_scope": "one-time linear constraints at all 100 recorded future times; two-sided slab bounds and max-time thresholds; no continuous-time or joint temporal claim",
+  "calibration_repeats": "five independent calibration pools; common test set; descriptive min/median/max across pools, not five independent test sets",
+  "synthetic": {
+    "dimensions": [
+      2,
+      12
+    ],
+    "condition_numbers": [
+      1,
+      10,
+      100
+    ],
+    "orientations": [
+      "identity",
+      "fixed_random_orthogonal"
+    ],
+    "distributions": [
+      "gaussian",
+      "student_t5"
+    ],
+    "replicates": 5,
+    "training_count": 5000,
+    "calibration_count": 20000,
+    "test_count": 30000,
+    "coverage": "0.9999",
+    "seed": 20261124,
+    "scope": "single-time residual geometry, not a dynamical-system benchmark"
+  },
+  "prohibited_adaptation": "No method or scale selection from fresh calibration/test outcomes. Report all frozen methods and pools, including regressions.",
+  "contextual_baseline_2024": "retain previous reconstructed experiment; not rerun as a geometry-controlled comparator",
+  "simulator_sources": [
+    {
+      "file": "matlab/create_research_dataset_part.m",
+      "sha256": "87b38b2813a71d629f892cf97e34c7ac4e8ea7795d7570f6e477718801ad4623"
+    },
+    {
+      "file": "matlab/generate_hover_samples.m",
+      "sha256": "d73e0cbcd6b8fe2443fb731b79388e8fc4fb18890bc0eb20486e77631222fd7e"
+    },
+    {
+      "file": "matlab/hover_controller_output.m",
+      "sha256": "11801e67257e1643aef266f75afa04051067a04957d8ce93cde676845429ace4"
+    },
+    {
+      "file": "third_party/ddreach/hover/Quad_12.m",
+      "sha256": "a0655eb0191a0ec827a7dff4f910cc0b2c6318f6b0a66cb7a961fff76127fdc6"
+    },
+    {
+      "file": "third_party/ddreach/hover/Control.mat",
+      "sha256": "cf07259a99e30473df5f27d6c02fbf73a82a12038f4c10bc697ec852fc8c637b"
+    }
+  ],
+  "frozen_inputs": {
+    "output/training/hover_family_v2/manifest.json": "1293b5565121d44f4b1ae0c06163dcf3a55f21ae4d8a0be139441973adfa3c09",
+    "output/pca/hover_family_v2/geometry.npz": "eed3ced57728c1c8927b605e2a8082d5a32c2d1b0ca4a837f2332eacd3afe1cb",
+    "output/extensions/geometry_ablation_v1/geometry.npz": "00663243776f84fedb34b6e8fdeda134a9fef0edc3e8fb0acde5bea5db6ef5a9",
+    "output/extensions/geometry_ablation_v1/report.json": "e7c94c9c6ebc0d2d293cc3c8c6632098ab22eb3dc4ec97b0c152d22d784377c4",
+    "output/reachability/hover_family_v2_exact_milp/bounds.npz": "e24e3662517c23b475c72746c10298de657d255a9187998383acfe79c2c676f1",
+    "data/generated/hover_exp1_v1/manifest.json": "a301fbaa4eeda744ca23d49e13a4777cecdd9ae14e21a1ddcd3adead7643713e",
+    "data/generated/hover_exp1_evaluation_v1/manifest.json": "c46e7609d8731d7f0ec8bae4b3e6452a584c23ee5afc0ce43a666795d26920be"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "methods": {
+    "force_and_torque_uniform_95conf": {
+      "radius": 1.770903040842649,
+      "construction": "inflated_segment_images",
+      "confidence": 0.95,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque"
+      ],
+      "geometry_of": "force_and_torque_uniform",
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 0.972893430755404,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.3827532278629497,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.7144673692229533,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.770903040842649,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    },
+    "force_and_torque_directional_targeted_95conf": {
+      "radius": 1.4869121411649084,
+      "construction": "directional_polyhedron",
+      "confidence": 0.95,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque"
+      ],
+      "geometry_of": "force_and_torque_directional_targeted",
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.097220390792554,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.3574539933620873,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.3817038338132106,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1157,
+          "threshold": 1.4869121411649084,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    },
+    "including_stress_uniform_95conf": {
+      "radius": 2.2996974725745853,
+      "construction": "inflated_segment_images",
+      "confidence": 0.95,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque",
+        "all_derivatives"
+      ],
+      "geometry_of": "including_stress_uniform",
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 0.9730512531189167,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.3838139319748193,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.7155988988987265,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.7755231596383096,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "all_derivatives": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 2.2996974725745853,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    },
+    "including_stress_directional_targeted_95conf": {
+      "radius": 1.797630702371505,
+      "construction": "directional_polyhedron",
+      "confidence": 0.95,
+      "covered_families": [
+        "nominal",
+        "force",
+        "torque",
+        "force_torque",
+        "all_derivatives"
+      ],
+      "geometry_of": "including_stress_directional_targeted",
+      "regime_calibrations": {
+        "nominal": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 0.8180303819430885,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 0.8561111902051901,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "torque": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.4101752152512903,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "force_torque": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.418732534210108,
+          "coverage": 0.95,
+          "shift": 0.0
+        },
+        "all_derivatives": {
+          "sample_count": 1200,
+          "rank": 1158,
+          "threshold": 1.797630702371505,
+          "coverage": 0.95,
+          "shift": 0.0
+        }
+      }
+    }
+  },
+  "protocol_sha256": "fbb765b0457b544b08683ee4d059dc8c1331805818a2d895e152520156a44505",
+  "parent_sha256": {
+    "frozen_calibration.json": "e206c06f3ca3b44ccb6a7f45c67487d335e0646c9f1a953b8243be556b628e5c",
+    "frozen_directional.json": "bc61d8a39e6528dc3d02b33fc4b6acbf61039a728ee0295d88fa767dc45fe595"
+  }
+}
